@@ -47,7 +47,6 @@ partial class Desk {
         PreviewKeyDown+=(o,e)=>{
             if(e.Key==Key.Escape && testOverlay.Visibility==Visibility.Visible){e.Handled=true;StopOrCloseTest();}
         };
-        Closing+=(o,e)=>{if(cancelTest!=null){e.Cancel=true;StopOrCloseTest();}};
         testTimer.Tick+=delegate{UpdateTestTime();};
     }
     void UpdateTestTime(){
@@ -141,7 +140,8 @@ partial class Desk {
             for(int i=0;i<stepNames.Length;i++)if(stepState[i]=="pending")Step(i,"skip","未执行");
             close.Content="关闭";close.IsEnabled=true;
             TestPart<Button>("TestRetry").Visibility=Visibility.Visible;
-            busy=false;close.Focus();
+            busy=false;if(IsVisible)close.Focus();
+            FinishDeferredExit();
         }
     }
 

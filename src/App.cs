@@ -30,7 +30,7 @@ partial class Desk:Window {
     internal List<TextBox> times=new List<TextBox>();
     static string[] days={"一","二","三","四","五","六","日"};
     public Desk(string path){
-        root=path; Title="打卡助手  ·  钉钉"; WindowStartupLocation=WindowStartupLocation.CenterScreen;
+        root=path; Title=Product.Title; WindowStartupLocation=WindowStartupLocation.CenterScreen;
         using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("Layout.xaml")){
             Ui=(Grid)XamlReader.Load(stream);
         }
@@ -59,13 +59,13 @@ partial class Desk:Window {
             }catch(Exception ex){Error(ex);Update(false);}
             finally{busy=false;Ui.IsEnabled=true;}
         };
-        Closing+=(o,e)=>{e.Cancel=busy || !Discard();};
+        InitializeWindowLifetime();
         foreach(string day in days)Get<Panel>("WeekNames").Children.Add(new TextBlock{Text=day,Foreground=B(Hint),FontSize=13,HorizontalAlignment=HorizontalAlignment.Center});
         month=DateTime.Today;
         LoadSettings(); Init();
     }
     bool Discard(){return !dirty || MessageBox.Show(this,"有修改尚未保存，确定放弃这些修改吗？","打卡设置",MessageBoxButton.YesNo,MessageBoxImage.Question)==MessageBoxResult.Yes;}
-    void Error(Exception e){MessageBox.Show(this,e.Message,"打卡设置",MessageBoxButton.OK,MessageBoxImage.Warning);}
+    void Error(Exception e){if(!IsVisible && tray!=null)RestoreDesk();MessageBox.Show(this,e.Message,"打卡设置",MessageBoxButton.OK,MessageBoxImage.Warning);}
     void Status(string message,bool bad){Txt("Status").Text=message; Txt("Status").Foreground=B(bad?"#B74227":Hint);}
     void LoadSettings(){
         var model=new Settings(root);
@@ -188,8 +188,8 @@ partial class Desk:Window {
 }
 class App{
     [STAThread]static void Main(){
-        try{var app=new Application();app.Run(new Desk(Settings.DefaultRoot));}
-        catch(Exception e){MessageBox.Show("无法打开打卡设置。\n"+e.Message+"\n"+Settings.DefaultRoot,"钉钉打卡设置",MessageBoxButton.OK,MessageBoxImage.Error);}
+        try{DesktopHost.Run(Settings.DefaultRoot,false);}
+        catch(Exception e){MessageBox.Show("无法打开打卡设置。\n"+e.Message+"\n"+Settings.DefaultRoot,Product.Title,MessageBoxButton.OK,MessageBoxImage.Error);}
     }
 }
 }

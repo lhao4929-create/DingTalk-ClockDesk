@@ -1,0 +1,20 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Background="#F4F5FB" Width="658" Height="614" TextElement.FontFamily="Microsoft YaHei UI" TextElement.Foreground="#1D2340" TextElement.FontSize="14">
+<Grid.Resources>
+<Style TargetType="Button"><Setter Property="Background" Value="#EBEDFA"/><Setter Property="Foreground" Value="#443BB6"/><Setter Property="Padding" Value="15,8"/><Setter Property="Cursor" Value="Hand"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border Name="Box" CornerRadius="9" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Opacity" Value="0.8"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Opacity" Value=".45"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+</Grid.Resources>
+<StackPanel Margin="24,20">
+<Border CornerRadius="17" Padding="22,17">
+<Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0.5"><GradientStop Color="#3D399C" Offset="0"/><GradientStop Color="#7564D8" Offset="1"/></LinearGradientBrush></Border.Background>
+<Grid>
+<StackPanel><TextBlock Name="Title" Text="钉钉自动化打卡程序win版本" Foreground="White" FontSize="22" FontWeight="Bold"/><TextBlock Name="Subtitle" Text="首次自检只检查运行环境，不提交打卡。" Foreground="#F1EFFF" Margin="0,7,0,0"/></StackPanel>
+<Canvas Width="54" Height="54" HorizontalAlignment="Right"><Path Data="M48,26 A21,21 0 1 1 32,6 M19,25 L26,32 47,11" Stroke="#E7E4FF" StrokeThickness="5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Canvas>
+</Grid></Border>
+<Border Background="White" CornerRadius="15" Padding="20,15" Height="291" Margin="0,14,0,12">
+<StackPanel><Grid><TextBlock Name="Hint" Text="正在检查…" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/><Button Name="Again" Content="重新检测" HorizontalAlignment="Right" Padding="10,5"/></Grid>
+<ScrollViewer Height="218" VerticalScrollBarVisibility="Auto" Margin="0,8,0,0"><TextBlock Name="Details" TextWrapping="Wrap" LineHeight="21" Foreground="#34415F"/></ScrollViewer>
+</StackPanel></Border>
+<Grid><Button Name="Browse" HorizontalAlignment="Right" Content="选择钉钉" Padding="12,6"/><TextBlock Name="Path" Width="505" TextTrimming="CharacterEllipsis" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="#566079" FontSize="13"/></Grid>
+<TextBlock Name="Help" Margin="1,12,0,3" TextWrapping="Wrap" Height="47" LineHeight="22" Foreground="#495774"/>
+<Grid Margin="0,10,0,0" Height="43"><Button Name="Remove" Content="卸载此版本" Foreground="#AB3741" Background="#FFE7EA" HorizontalAlignment="Left"/><Button Name="Go" HorizontalAlignment="Right" Background="#594EDA" Foreground="White" Width="181" FontSize="15" FontWeight="SemiBold" Content="一键安装"/></Grid>
+</StackPanel></Grid>

@@ -37,12 +37,12 @@
  <StackPanel Orientation="Horizontal" Margin="4,26,0,40">
  <Border Width="36" Height="36" CornerRadius="12" Background="#574CDA">
  <Canvas Width="24" Height="24"><Path Stroke="White" StrokeThickness="2.2" Data="M21,12 A9,9 0 1 1 15,3.51 M8,11.5 L11.5,15 21,5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Canvas></Border>
- <TextBlock Text="打卡助手" FontWeight="Bold" FontSize="19" VerticalAlignment="Center" Margin="9,0,0,0"/></StackPanel>
+ <StackPanel Margin="9,0,0,0" VerticalAlignment="Center"><TextBlock Text="钉钉自动化" FontWeight="Bold" FontSize="16"/><TextBlock Text="打卡程序" FontSize="13" Foreground="#616C86"/></StackPanel></StackPanel>
  <StackPanel Name="Nav"/>
 </StackPanel>
 <StackPanel VerticalAlignment="Bottom" Margin="0,0,0,20"><StackPanel Name="Links"/>
 <Border Background="#E8EAF1" Height="1" Margin="8,12,8,18"/>
-<TextBlock Text="打卡助手   v2.0" Foreground="#7A8199" FontSize="12" HorizontalAlignment="Center"/></StackPanel>
+<TextBlock Name="VersionLabel" Text="Windows   v2.1.0" Foreground="#7A8199" FontSize="12" HorizontalAlignment="Center"/></StackPanel>
 </Grid></Border>
 <Grid Grid.Column="1" Margin="28,0">
 <Grid.RowDefinitions><RowDefinition Height="86"/><RowDefinition Height="*"/></Grid.RowDefinitions>
@@ -54,6 +54,12 @@
  <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
  <TextBlock Name="LastRead" Style="{StaticResource sub}" VerticalAlignment="Center" Margin="0,0,12,0"/>
  <Button Name="Refresh" Height="35" Padding="12,5" ToolTip="重新读取本地打卡记录和任务状态"><StackPanel Orientation="Horizontal"><Path Stroke="#5752C6" StrokeThickness="1.7" Data="M15,6 A7,7 0 1 0 15,11 M10,6 H15 V1" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/><TextBlock Text="刷新" Margin="8,0,0,0" FontSize="13"/></StackPanel></Button>
+ <Button Name="HideToTray" Height="35" Margin="10,0,0,0" Padding="12,5" ToolTip="关闭或最小化可收至托盘，单击图标恢复。Ctrl+Q 退出界面，保留计划任务。" AutomationProperties.Name="收至托盘">
+  <StackPanel Orientation="Horizontal">
+   <Path Width="18" Height="18" Stroke="#5752C6" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Data="M9,1 V11 M5,7 L9,11 L13,7 M1,11 V14 Q1,16 3,16 H15 Q17,16 17,14 V11"/>
+   <TextBlock Text="收至托盘" Margin="7,0,0,0" FontSize="13"/>
+  </StackPanel>
+ </Button>
  </StackPanel>
 </Grid>
 <StackPanel Grid.Row="1" Name="Overview">

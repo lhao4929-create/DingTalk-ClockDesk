@@ -46,18 +46,22 @@ partial class Desk {
     }
     void Menu(){
         Area("Nav").Children.Clear();Area("Links").Children.Clear();
-        string[] names=pages.Concat(new[]{"运行日志","打卡截图"}).ToArray();
+        string[] names=pages.Concat(installed?new[]{"运行日志","打卡截图","环境自检"}:new[]{"运行日志","打卡截图"}).ToArray();
         for(int i=0;i<names.Length;i++){
             int n=i;bool active=i==page;
             string color=active?"#5042D3":"#58627B";
             var panel=new StackPanel{Orientation=Orientation.Horizontal,Width=107};
             var label=Label(names[i],i<3?15:14,color,active);label.Margin=new Thickness(12,0,0,0);
-            panel.Children.Add(Glyph(i,color));panel.Children.Add(label);
+            panel.Children.Add(Glyph(i==5?2:i,color));panel.Children.Add(label);
             var b=new Button{Content=panel,Margin=new Thickness(0,0,0,7),Height=i<3?47:40,Background=B(active?"#EEECFF":"White"),BorderBrush=Brushes.Transparent};
             AutomationProperties.SetName(b,names[i]);
             b.Click+=delegate{
                 if(n<3)Navigate(n);
                 else try{
+                    if(n==5){
+                        Process.Start(new ProcessStartInfo(System.Reflection.Assembly.GetExecutingAssembly().Location,"--check"){WorkingDirectory=root});
+                        return;
+                    }
                     string dir=Path.Combine(root,n==3?"logs":"evidence");
                     if(!Directory.Exists(dir))throw new Exception("尚未生成"+names[n]+"。");
                     Process.Start(new ProcessStartInfo{FileName=dir,UseShellExecute=true});
@@ -97,8 +101,8 @@ partial class Desk {
         Btn("WeekBack").Click+=delegate{weekOffset--;History();};
         Btn("WeekAhead").Click+=delegate{weekOffset++;History();};
         Btn("ThisWeek").Click+=delegate{weekOffset=0;History();};
-        timer.Tick+=delegate{if(WindowState!=WindowState.Minimized && !busy){if(page==0)Refresh();else if(page==1)History();}};
-        Loaded+=delegate{timer.Start();Refresh();};
+        timer.Tick+=delegate{if(IsVisible && WindowState!=WindowState.Minimized && !busy){if(page==0)Refresh();else if(page==1)History();}};
+        Loaded+=delegate{if(IsVisible){timer.Start();Refresh();}};
         Closed+=delegate{stopped=true;timer.Stop();};
     }
     static void Columns(Grid row){
@@ -161,6 +165,7 @@ partial class Desk {
         last=data;
         ReadLabel(data.Now);
         var cfg=data.Config;var slots=data.Slots;
+        if(tray!=null)tray.Update(cfg);
         var key=string.Join("|",slots.Select(a=>a.Time+a.State+a.Stamp+a.Detail))+
                 cfg.Original+data.Ding+data.Rest+data.TaskText+data.TaskDetail+data.Error;
         if(key==displayed)return;
