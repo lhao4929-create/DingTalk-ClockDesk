@@ -1,0 +1,25 @@
+# Local runtime files may contain names, screenshots and attendance records.
+/build/
+**/bin/
+**/obj/
+**/config/
+**/backups/
+**/logs/
+**/evidence/
+settings.json
+state.json*
+*.log
+*.bak
+*.tmp
+*.exe
+*.dll
+*.pdb
+*.zip
+*.png
+!/docs/*.png
+.vs/
+.vscode/
+*.user
+Thumbs.db
+Desktop.ini
+.env*

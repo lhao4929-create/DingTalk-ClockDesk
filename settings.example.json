@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "enabled": false,
+  "dryRun": false,
+  "workdays": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "holidays": [],
+  "extraWorkdays": [],
+  "prepLeadSeconds": 45,
+  "offsetSeconds": 2,
+  "windowSeconds": 600,
+  "maxAttempts": 3,
+  "retryDelaySeconds": 40,
+  "requireWifiRange": true,
+  "bringToFront": true,
+  "captureMode": "auto",
+  "saveEvidence": false,
+  "notifyOnSuccess": false,
+  "notifyOnFailure": true,
+  "punches": [
+    {
+      "id": "am-in",
+      "label": "上午上班",
+      "time": "09:00",
+      "advanceSeconds": 180,
+      "expect": "in",
+      "tokens": [
+        "上班打卡"
+      ]
+    },
+    {
+      "id": "am-out",
+      "label": "上午下班",
+      "time": "12:00",
+      "advanceSeconds": 0,
+      "expect": "out",
+      "tokens": [
+        "下班打卡"
+      ]
+    },
+    {
+      "id": "pm-in",
+      "label": "下午上班",
+      "time": "13:30",
+      "advanceSeconds": 180,
+      "expect": "in",
+      "tokens": [
+        "上班打卡"
+      ]
+    },
+    {
+      "id": "pm-out",
+      "label": "下午下班",
+      "time": "18:00",
+      "advanceSeconds": 0,
+      "expect": "out",
+      "tokens": [
+        "下班打卡"
+      ]
+    }
+  ],
+  "closeAfterPunch": true,
+  "minimizeAfterPunch": true,
+  "randomize": {
+    "enabled": true,
+    "inEarlyMaxSeconds": 300,
+    "outLateMaxSeconds": 300
+  },
+  "prewarnSeconds": 20,
+  "quietMode": true,
+  "dingPath": ""
+}
