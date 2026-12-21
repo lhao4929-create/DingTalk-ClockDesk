@@ -1,0 +1,34 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Grid.ColumnSpan="2"
+      Background="#700E1533" KeyboardNavigation.TabNavigation="Cycle"
+      FocusManager.IsFocusScope="True" Visibility="Collapsed">
+  <Border Background="White" Width="586" CornerRadius="20" VerticalAlignment="Center" Padding="26,23,26,24">
+    <StackPanel>
+      <Grid>
+        <TextBlock Text="窗口识别测试" FontWeight="Bold" FontSize="22" Foreground="#202643"/>
+        <Border Background="#EEECFF" CornerRadius="12" Padding="11,5" HorizontalAlignment="Right" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal">
+            <Path Width="15" Height="16" Stroke="#5546CA" StrokeThickness="1.45" VerticalAlignment="Center"
+                  StrokeLineJoin="Round" StrokeEndLineCap="Round" StrokeStartLineCap="Round"
+                  Data="M7.5,1 L13.5,3.5 V7.5 Q13.5,12.5 7.5,15 Q1.5,12.5 1.5,7.5 V3.5Z M4.5,7 L7,9.5 10.5,5.5"/>
+            <TextBlock Foreground="#5043BA" FontSize="13" FontWeight="SemiBold" Margin="6,0,0,0" Text="不提交打卡"/>
+          </StackPanel>
+        </Border>
+      </Grid>
+      <TextBlock Name="TestHint" Margin="0,8,0,18" FontSize="13" Foreground="#616C86" TextWrapping="Wrap"/>
+      <Border BorderBrush="#E3E6F1" BorderThickness="1" CornerRadius="12" Padding="15,2">
+        <StackPanel Name="TestStages"/>
+      </Border>
+      <Border Name="TestSummary" CornerRadius="10" Padding="14,10" Margin="0,16,0,19">
+        <Grid>
+          <TextBlock Name="TestHeadline" FontWeight="SemiBold" VerticalAlignment="Center" MaxWidth="428" HorizontalAlignment="Left" TextTrimming="CharacterEllipsis"/>
+          <TextBlock Name="TestTime" FontSize="13" Foreground="#505878" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+        </Grid>
+      </Border>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Name="TestRetry" Content="重新测试" Height="38" Width="104" Margin="0,0,10,0" Foreground="#4F45C6"/>
+        <Button Name="TestClose" Content="取消测试" Height="38" Width="106" Background="#594EDA" Foreground="White" BorderThickness="0" FontWeight="SemiBold"/>
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</Grid>
