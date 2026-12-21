@@ -1,6 +1,15 @@
-# 配置、排错与升级
+# 安装与使用
 
-[返回项目首页](../README.md)
+[返回首页](../README.md) · [下载最新安装包](https://github.com/lhao4929-create/DingTalk-ClockDesk/releases/latest)
+
+从 Releases 下载 `DingTalk-ClockDesk-Setup.exe` 双击运行。ZIP 内含相同的程序与中文说明，二选一即可。GitHub 自动生成的 Source code 供开发者使用。安装程序尚未签名，请核对发布页 SHA-256，遵循单位的设备管理要求。
+
+1. 安装器先只读检查环境。找不到钉钉时点「选择钉钉」，选择本机的 `DingTalk.exe`。自检不代表已登录或有打卡权限。
+2. 点「一键安装」后，程序安装在 `%LOCALAPPDATA%\ClockDeskPortable`。安装器会创建快捷方式与 5 个任务。遇到同名但指向不同目录或账户的任务时会停止，避免覆盖原有设置。
+3. 首次安装保持暂停。先登录钉钉并点首页「测试」，确认无误后再设置四个时间，保存并打开自动打卡。默认周一至周五，09:00、12:00、13:30、18:00，随机上班提前最多 5 分钟、下班延后最多 5 分钟。节假日请自行设置。
+4. 点 ×、最小化或「收至托盘」会隐藏主界面。点隐藏图标区的紫色图标恢复，右键可测试或退出。也可双击快捷方式恢复。测试中收起窗口会请求取消。退出界面可按 Ctrl+Q。停止后续定时打卡须先在首页暂停。
+
+**升级与卸载**　建议先暂停，等待当前任务结束，备份数据并从托盘退出。再次运行下载的安装包，选择「更新或修复」或「卸载此版本」。更新保留排班、记录和开关，卸载移除程序、快捷方式和该安装目录的任务，保留个人数据。卸载后重装默认暂停。早期源码版请先从原目录移除其任务，避免两套任务重名。
 
 ## 先定位失败步骤
 
@@ -21,7 +30,7 @@
 
 ## 排班与本地数据
 
-首次构建会复制 [settings.example.json](../settings.example.json)。后续构建保留已存在的设置与记录。日常调整请使用「排班设置」，时间变更会同步到已注册任务。手动修改 JSON 不会同步任务触发器。
+以下路径相对于安装目录（源码版为 `build/`）。首次构建会复制 [settings.example.json](../settings.example.json)。后续构建保留已存在的设置与记录。日常调整请使用「排班设置」，时间变更会同步到已注册任务。手动修改 JSON 不会同步任务触发器。
 
 - 「每周固定休息」选中的星期会跳过打卡。单击日历日期可以增加或取消单独休息日。取消单独休息日后，原有的每周规则仍然适用。
 - 随机模式为每个节点单独生成时间。固定模式沿用配置中的秒级偏移。以「预计点击时间」为准，客户端加载或键鼠忙会影响实际执行时间。
@@ -30,27 +39,22 @@
 
 | 本地路径 | 内容 |
 | --- | --- |
-| `build/config/settings.json` | 排班、休息日、客户端位置、截图开关等 |
-| `build/config/backups/` | 保存配置时生成的备份 |
-| `build/state.json` | 按日期和节点保存的本地确认、失败或待核实记录 |
-| `build/logs/` | 正式任务的日志，可能包含面板文字和本机路径 |
-| `build/evidence/` | 开启 `saveEvidence` 后保存的面板截图，可能含姓名、单位和考勤信息 |
+| `config/settings.json` | 排班、休息日、客户端位置、截图开关等 |
+| `config/backups/` | 保存配置时生成的备份 |
+| `state.json` | 按日期和节点保存的本地确认、失败或待核实记录 |
+| `logs/` | 正式任务的日志，可能包含面板文字和本机路径 |
+| `evidence/` | 开启 `saveEvidence` 后保存的面板截图，可能含姓名、单位和考勤信息 |
 
 找不到非标准目录下的客户端时，先打开钉钉再测试。也可以暂停自动打卡、退出助手，备份本机配置后，将 `dingPath` 设为实际的 `DingTalk.exe` 路径。JSON 里的反斜杠需要转义。请勿把修改后的文件提交到仓库。
-
-## 更新、迁移和停用
-
-1. 在原目录暂停自动打卡，等待正在执行的任务结束，关闭助手并备份本机配置和记录。
-2. 原地升级时，更新源码并重新运行 `build.ps1`。若要移动目录，先在原目录运行 `.\build\ClockDesk.Tasks.exe remove`，再移动文件。
-3. 在目标目录构建并测试。需要定时执行时，再运行 `.\build\ClockDesk.Tasks.exe register`，核对排班后重新开启。
-4. 长期停用时，暂停自动打卡后使用 `remove` 移除计划任务。个人文件仍在本地，可按需要另行保管。
 
 ## 给开发者
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Check
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Check -Release
 ```
 
 这条命令在 `build/tests/` 下建立独立目录，使用模拟钉钉窗口、模拟鼠标和模拟任务计划程序，检查导航、遮挡、Wi-Fi 提示、取消、任务冲突、回滚及排班同步。不会提交打卡或注册实际任务。测试截图使用虚构记录。
 
 界面在 [src](../src)，正式执行器和测试入口在 [engine](../engine)。[Test-ClockWindow.ps1](../engine/Test-ClockWindow.ps1) 只接受界面创建的测试会话。不要用正式执行器的手动或强制参数来测试识别。
+
+源码版可运行  `build\ClockDesk.exe`。仅源码版需要用 `build\ClockDesk.Tasks.exe register` 注册任务，暂停后用 `build\ClockDesk.Tasks.exe remove` 移除。单文件安装包输出到 `build\release\DingTalk-ClockDesk-Setup.exe`。
