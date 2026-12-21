@@ -84,13 +84,16 @@ partial class Desk {
     }
     [STAThread] public static int Main(){
         try{
-            var app=new Application();
+            var app=new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};
             SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext(Dispatcher.CurrentDispatcher));
             var path=AppDomain.CurrentDomain.BaseDirectory;
             if(!File.ReadAllText(Path.Combine(path,@"lib\ClockCore.ps1")).StartsWith("# Test double."))throw new Exception("Mock missing");
             Environment.SetEnvironmentVariable("ClockClickFile",Path.Combine(path,"clicks.txt"));
             var w=new Desk(path);
+            w.SetInstalled(true);
             w.WindowCheck();
+            w.TrayCheck();
+            PackageCheck.Run(path);
             SchedulerCheck.Run(path);
             return 0;
         }catch(Exception e){Console.WriteLine(e);return 1;}
